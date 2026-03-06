@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GCSE Physics – Optics | Year 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#020617;font-family:'DM Sans',sans-serif;color:#e2e8f0;min-height:100vh}
+
+/* NAV */
+.nav{background:#0f172a;border-bottom:1px solid #1e3a5f;display:flex;align-items:stretch;position:sticky;top:0;z-index:100}
+.nav-brand{padding:1rem 1.5rem;border-right:1px solid #1e3a5f;display:flex;flex-direction:column;justify-content:center}
+.nav-brand h1{font-family:'Space Mono',monospace;font-size:0.85rem;color:#38bdf8;letter-spacing:0.1em;line-height:1.2}
+.nav-brand p{font-size:0.65rem;color:#64748b;letter-spacing:0.05em}
+.nav-tabs{display:flex;flex:1}
+.nav-tab{padding:0.9rem 1.5rem;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.05em;color:#64748b;border:none;background:transparent;border-bottom:3px solid transparent;transition:all 0.2s;flex:1;text-align:center}
+.nav-tab:hover{color:#94a3b8;background:rgba(56,189,248,0.05)}
+.nav-tab.active{color:#38bdf8;border-bottom-color:#38bdf8;background:rgba(56,189,248,0.08)}
+
+/* PAGE */
+.page{display:none}.page.active{display:block}
+.page-content{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.page-title{font-family:'Space Mono',monospace;font-size:1.8rem;color:#38bdf8;margin-bottom:0.5rem;letter-spacing:-0.02em}
+.intro-text{color:#94a3b8;font-size:1rem;line-height:1.7;margin-bottom:2rem;border-left:3px solid #1e3a5f;padding-left:1rem}
+
+/* CARDS */
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem}
+.card-title{font-family:'Space Mono',monospace;font-size:1rem;color:#7dd3fc;margin-bottom:1rem;letter-spacing:0.02em}
+.card p{color:#94a3b8;line-height:1.7;margin-bottom:0.75rem;font-size:0.95rem}
+
+/* FORMULA */
+.formula-box{background:#020617;border:1px solid #38bdf8;border-radius:6px;padding:0.75rem 1.25rem;font-family:'Space Mono',monospace;font-size:1rem;color:#38bdf8;text-align:center;margin:1rem 0;letter-spacing:0.05em}
+
+/* TABS */
+.tab-switcher{display:flex;gap:0;margin-bottom:1.25rem;border-radius:6px;overflow:hidden;border:1px solid #1e293b;width:fit-content}
+.tab{padding:0.5rem 1.1rem;font-family:'Space Mono',monospace;font-size:0.75rem;cursor:pointer;background:#0f172a;color:#64748b;border:none;letter-spacing:0.04em;transition:all 0.2s}
+.tab.active{background:#1e3a5f;color:#38bdf8}
+.tab:hover:not(.active){background:#1e293b;color:#94a3b8}
+
+/* KEY POINTS */
+.key-points{display:flex;flex-direction:column;gap:0.5rem;margin:1rem 0}
+.kp{background:#1e293b;border-left:3px solid #38bdf8;padding:0.6rem 1rem;border-radius:0 4px 4px 0;font-size:0.9rem;color:#cbd5e1}
+
+/* LENS SECTION */
+.lens-section{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:1.5rem}
+.lens-svg{width:100%;max-height:200px;background:#020617;border-radius:8px;border:1px solid #1e293b;padding:0.5rem}
+.lens-info h3{font-family:'Space Mono',monospace;font-size:0.95rem;color:#7dd3fc;margin-bottom:0.75rem}
+.lens-info p{color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:0.75rem}
+
+/* IMAGE TABLE */
+.image-table{border-radius:6px;overflow:hidden;border:1px solid #1e293b;margin:1rem 0;font-size:0.82rem}
+.it-header,.it-row{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1.3fr}
+.it-header{background:#1e3a5f;color:#7dd3fc;font-weight:600;font-family:'Space Mono',monospace}
+.it-header span,.it-row span{padding:0.5rem 0.75rem;border-right:1px solid #1e293b}
+.it-row{background:#0f172a;color:#cbd5e1;border-top:1px solid #1e293b}
+.it-row:nth-child(even){background:#0a1628}
+.it-row.highlight{background:rgba(56,189,248,0.07);color:#7dd3fc}
+.it-row.highlight span:first-child{font-weight:600}
+
+/* USES BOX */
+.uses-box{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:6px;padding:0.75rem 1rem;font-size:0.88rem;color:#c4b5fd;margin-top:0.75rem}
+
+/* VOCAB */
+.vocab-grid{display:flex;flex-direction:column;gap:0.4rem}
+.vocab-item{display:flex;gap:1rem;padding:0.5rem 0;border-bottom:1px solid #1e293b;align-items:baseline}
+.vocab-term{font-family:'Space Mono',monospace;font-size:0.82rem;color:#38bdf8;min-width:180px;flex-shrink:0}
+.vocab-def{color:#94a3b8;font-size:0.88rem;line-height:1.5}
+
+/* EM SPECTRUM */
+.em-spectrum{display:flex;border-radius:6px;overflow:hidden;height:44px;margin-bottom:0.5rem}
+.em-band{flex:1;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:600;color:white;text-align:center;padding:0 2px}
+
+/* SPECTRUM TABLE */
+.spectrum-table{border-radius:6px;overflow:hidden;border:1px solid #1e293b;font-size:0.85rem}
+.st-header{display:grid;grid-template-columns:1fr 1fr;background:#1e3a5f;color:#7dd3fc;font-family:'Space Mono',monospace;font-size:0.78rem}
+.st-header span,.st-row span{padding:0.5rem 0.75rem;border-right:1px solid #1e293b}
+.st-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #1e293b;color:#cbd5e1}
+.st-row:nth-child(even){background:#0a1628}
+
+/* FILTER */
+.filter-buttons{display:flex;flex-wrap:wrap;gap:0.6rem;margin:1rem 0}
+.filter-btn{padding:0.5rem 1.2rem;border-radius:20px;font-family:'Space Mono',monospace;font-size:0.78rem;cursor:pointer;transition:all 0.2s;text-transform:capitalize}
+.filter-result{background:#020617;border-radius:8px;padding:1rem;border:1px solid #1e293b;margin-top:0.5rem}
+.filter-beam{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.beam-in{font-family:'Space Mono',monospace;font-size:0.85rem;background:linear-gradient(90deg,#f87171,#fb923c,#facc15,#4ade80,#60a5fa,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.filter-block{padding:0.4rem 1rem;border-radius:4px;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:700;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.5)}
+.beam-out{font-size:0.9rem}
+
+/* COLOUR OBJECTS */
+.colour-objects{display:flex;flex-direction:column;gap:0.5rem}
+.co-row{display:flex;gap:1rem;padding:0.6rem 0.75rem;background:#1e293b;border-radius:6px;font-size:0.88rem}
+.co-label{font-weight:600;color:#cbd5e1;min-width:220px;flex-shrink:0}
+.co-result{color:#94a3b8}
+
+/* MIXING */
+.mixing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.mixing-section h3{font-family:'Space Mono',monospace;font-size:0.85rem;color:#7dd3fc;margin-bottom:0.5rem}
+.mixing-section p{font-size:0.85rem;color:#94a3b8;margin-bottom:0.5rem}
+@media(max-width:600px){.mixing-grid{grid-template-columns:1fr}}
+
+/* INTERACTIVE */
+.controls-bar{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:1.25rem;display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.25rem;align-items:flex-start}
+.control-group{display:flex;flex-direction:column;gap:0.4rem;flex:1;min-width:200px}
+.control-group label{font-family:'Space Mono',monospace;font-size:0.75rem;color:#64748b;letter-spacing:0.05em}
+.control-group label strong{color:#38bdf8}
+.slider{width:100%;accent-color:#38bdf8;cursor:pointer}
+.slider-hints{display:flex;justify-content:space-between;font-size:0.7rem;color:#64748b;font-family:'Space Mono',monospace}
+.btn-group{display:flex;border-radius:6px;overflow:hidden;border:1px solid #1e293b;width:fit-content}
+.canvas-wrapper{border-radius:8px;overflow:hidden;border:1px solid #1e3a5f;margin-bottom:1.25rem}
+.ray-canvas{width:100%;display:block}
+
+.image-info-box{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:1.25rem;margin-bottom:1.5rem}
+.image-info-box h3{font-family:'Space Mono',monospace;font-size:0.85rem;color:#7dd3fc;margin-bottom:0.75rem}
+.info-tags{display:flex;flex-wrap:wrap;gap:0.6rem}
+.info-tag{padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #38bdf8;font-family:'Space Mono',monospace;font-size:0.78rem;color:#e2e8f0;background:rgba(56,189,248,0.08)}
+.info-tag.warn{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,0.1)}
+
+.ray-legend{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:1.25rem;margin-bottom:1.5rem}
+.ray-legend h3{font-family:'Space Mono',monospace;font-size:0.85rem;color:#7dd3fc;margin-bottom:0.75rem}
+.legend-items{display:flex;flex-direction:column;gap:0.5rem}
+.legend-item{display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:#94a3b8}
+.legend-line{display:inline-block;width:36px;height:3px;border-radius:2px;flex-shrink:0}
+
+.rules-list{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem}
+.rule{display:flex;align-items:flex-start;gap:0.75rem}
+.rule-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:0.8rem;color:#020617;font-weight:700;flex-shrink:0;margin-top:2px;line-height:26px;text-align:center}
+.rule div{font-size:0.9rem;color:#94a3b8;line-height:1.6}
+.rule strong{color:#e2e8f0}
+.prism-container p{margin-top:0.75rem;font-size:0.9rem;color:#94a3b8;line-height:1.6}
+
+/* lens-panel toggle */
+.lens-panel{display:none}.lens-panel.active{display:block}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <h1>GCSE PHYSICS</h1>
+    <p>YEAR 11 · OPTICS</p>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage(0,this)">01 · Lenses</button>
+    <button class="nav-tab" onclick="showPage(1,this)">02 · Colour &amp; Light</button>
+    <button class="nav-tab" onclick="showPage(2,this)">03 · Ray Diagrams</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ PAGE 1: LENSES -->
+<div class="page active" id="page-0">
+<div class="page-content">
+  <h1 class="page-title">Lenses &amp; Refraction</h1>
+  <p class="intro-text">Lenses work by <strong>refracting</strong> (bending) light as it passes through them. The shape of the lens determines whether light is brought together or spread apart — this is how lenses form images.</p>
+
+  <div class="card">
+    <h2 class="card-title">What is Refraction?</h2>
+    <p><strong>Refraction</strong> is the change in direction of light when it passes from one material into another. It happens because light travels at different speeds in different materials — it slows down in glass compared to air.</p>
+    <p>When a ray hits a boundary at an angle, one side of the wavefront slows down before the other, causing the ray to bend. We measure angles from an imaginary line called the <strong>normal</strong> — a line drawn at 90° to the boundary at the point where light enters.</p>
+    <div class="key-points">
+      <div class="kp">Light bends <strong>towards the normal</strong> when it enters a denser material (e.g. air → glass)</div>
+      <div class="kp">Light bends <strong>away from the normal</strong> when it leaves a denser material (e.g. glass → air)</div>
+      <div class="kp">If light hits a boundary <strong>along the normal</strong> (at 90°), it passes straight through without bending</div>
+    </div>
+  </div>
+
+  <div class="tab-switcher">
+    <button class="tab active" onclick="showLens('convex',this)">Convex (Converging)</button>
+    <button class="tab" onclick="showLens('concave',this)">Concave (Diverging)</button>
+  </div>
+
+  <!-- CONVEX PANEL -->
+  <div class="lens-panel active" id="lens-convex">
+    <div class="lens-section">
+      <svg viewBox="0 0 500 200" class="lens-svg" aria-label="Convex lens ray diagram showing a real, inverted image">
+        <line x1="20" y1="100" x2="480" y2="100" stroke="#475569" stroke-width="1" stroke-dasharray="5,4"/>
+        <path d="M 250 40 Q 268 70 268 100 Q 268 130 250 160" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <path d="M 250 40 Q 232 70 232 100 Q 232 130 250 160" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="250,32 245,46 255,46" fill="#38bdf8"/>
+        <polygon points="250,168 245,154 255,154" fill="#38bdf8"/>
+        <line x1="190" y1="93" x2="190" y2="107" stroke="#64748b" stroke-width="1.5"/>
+        <text x="190" y="120" text-anchor="middle" fill="#94a3b8" font-size="11">F</text>
+        <line x1="310" y1="93" x2="310" y2="107" stroke="#64748b" stroke-width="1.5"/>
+        <text x="310" y="120" text-anchor="middle" fill="#94a3b8" font-size="11">F</text>
+        <line x1="130" y1="93" x2="130" y2="107" stroke="#64748b" stroke-width="1.5"/>
+        <text x="130" y="120" text-anchor="middle" fill="#94a3b8" font-size="11">2F</text>
+        <line x1="370" y1="93" x2="370" y2="107" stroke="#64748b" stroke-width="1.5"/>
+        <text x="370" y="120" text-anchor="middle" fill="#94a3b8" font-size="11">2F</text>
+        <line x1="100" y1="100" x2="100" y2="57" stroke="#fb923c" stroke-width="2.5"/>
+        <polygon points="100,50 96,63 104,63" fill="#fb923c"/>
+        <text x="100" y="44" text-anchor="middle" fill="#fb923c" font-size="11">Object</text>
+        <line x1="100" y1="57" x2="250" y2="57" stroke="#22d3ee" stroke-width="1.5"/>
+        <line x1="250" y1="57" x2="370" y2="143" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="100" y1="57" x2="370" y2="143" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="100" y1="57" x2="190" y2="100" stroke="#f472b6" stroke-width="1.5"/>
+        <line x1="190" y1="100" x2="250" y2="100" stroke="#f472b6" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <line x1="250" y1="57" x2="370" y2="57" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="370" y1="100" x2="370" y2="143" stroke="#4ade80" stroke-width="2.5"/>
+        <polygon points="370,150 366,137 374,137" fill="#4ade80"/>
+        <text x="382" y="150" fill="#4ade80" font-size="11">Image</text>
+        <text x="382" y="162" fill="#4ade80" font-size="10">(real, inverted)</text>
+      </svg>
+      <div class="lens-info">
+        <h3>Convex (Converging) Lens</h3>
+        <p>A convex lens is <strong>thicker in the middle</strong> than at the edges. It refracts parallel rays of light so they converge (meet) at a point called the <strong>principal focus (F)</strong>.</p>
+        <div class="image-table">
+          <div class="it-header"><span>Object Position</span><span>Image Type</span><span>Image Size</span><span>Image Position</span></div>
+          <div class="it-row"><span>Beyond 2F</span><span>Real, Inverted</span><span>Diminished</span><span>Between F and 2F</span></div>
+          <div class="it-row"><span>At 2F</span><span>Real, Inverted</span><span>Same size</span><span>At 2F (other side)</span></div>
+          <div class="it-row"><span>Between F &amp; 2F</span><span>Real, Inverted</span><span>Magnified</span><span>Beyond 2F</span></div>
+          <div class="it-row highlight"><span>At F</span><span colspan="3">No image formed — rays emerge parallel</span></div>
+          <div class="it-row highlight"><span>Inside F</span><span>Virtual, Upright</span><span>Magnified</span><span>Same side as object</span></div>
+        </div>
+        <div class="uses-box"><strong>Real-world uses:</strong> Cameras, projectors, magnifying glasses (object inside F), the human eye's cornea and lens</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCAVE PANEL -->
+  <div class="lens-panel" id="lens-concave">
+    <div class="lens-section">
+      <canvas id="concave-canvas" width="680" height="260" style="width:100%;border-radius:8px;border:1px solid #1e293b;display:block;background:#020617" aria-label="Concave lens ray diagram"></canvas>
+      <div class="lens-info">
+        <h3>Concave (Diverging) Lens</h3>
+        <p>A concave lens is <strong>thinner in the middle</strong> than at the edges. It refracts parallel rays of light outward so they spread apart (diverge). The refracted rays appear to come from a point called the <strong>principal focus (F)</strong>, which is on the same side as the incoming light.</p>
+        <div class="key-points">
+          <div class="kp"><strong>Always</strong> produces a virtual, upright, diminished image</div>
+          <div class="kp">The image is always on the <strong>same side</strong> as the object</div>
+          <div class="kp">Cannot form a real image — ever</div>
+        </div>
+        <div class="uses-box"><strong>Real-world uses:</strong> Correcting short-sightedness (myopia), peepholes in doors, wide-angle camera lenses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Key Vocabulary</h2>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-term">Principal Axis</span><span class="vocab-def">The straight horizontal line passing through the centre of a lens</span></div>
+      <div class="vocab-item"><span class="vocab-term">Principal Focus (F)</span><span class="vocab-def">The point where parallel rays of light converge after passing through a convex lens (or appear to diverge from after a concave lens)</span></div>
+      <div class="vocab-item"><span class="vocab-term">Focal Length (f)</span><span class="vocab-def">The distance from the centre of the lens to the principal focus</span></div>
+      <div class="vocab-item"><span class="vocab-term">2F</span><span class="vocab-def">The point at twice the focal length from the lens — used to describe object and image positions</span></div>
+      <div class="vocab-item"><span class="vocab-term">Real Image</span><span class="vocab-def">An image formed where rays of light actually meet. It can be projected onto a screen. Always inverted.</span></div>
+      <div class="vocab-item"><span class="vocab-term">Virtual Image</span><span class="vocab-def">An image that only appears to exist — rays do not actually meet there. Cannot be projected. Always upright.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Magnification</h2>
+    <p>You can calculate the magnification of an image using this formula — it is the only equation you need for lenses at GCSE:</p>
+    <div class="formula-box">magnification = image height ÷ object height</div>
+    <p>Magnification has <strong>no units</strong>. If it is greater than 1, the image is larger than the object. If it is less than 1, the image is smaller.</p>
+    <div class="key-points">
+      <div class="kp"><strong>Real images</strong> are always inverted (upside down) and can be projected onto a screen</div>
+      <div class="kp"><strong>Virtual images</strong> are always upright and cannot be projected — they can only be seen by looking through the lens</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 2: COLOUR -->
+<div class="page" id="page-1">
+<div class="page-content">
+  <h1 class="page-title">Colour &amp; Light</h1>
+  <p class="intro-text">White light is not a single colour — it is a mixture of <strong>all the colours of the visible spectrum</strong>. Each colour has a different wavelength, which affects how it refracts and how it interacts with filters and objects.</p>
+
+  <div class="card">
+    <h2 class="card-title">The Electromagnetic Spectrum</h2>
+    <div class="em-spectrum">
+      <div class="em-band" style="background:hsl(0,30%,40%)">Radio</div>
+      <div class="em-band" style="background:hsl(40,30%,40%)">Micro-wave</div>
+      <div class="em-band" style="background:hsl(80,30%,40%)">Infra-red</div>
+      <div class="em-band" style="background:linear-gradient(90deg,#7b2fff,#3b9eff,#39e75f,#ffe033,#ff8c00,#ff3b3b)">Visible</div>
+      <div class="em-band" style="background:hsl(160,30%,40%)">Ultra-violet</div>
+      <div class="em-band" style="background:hsl(200,30%,40%)">X-ray</div>
+      <div class="em-band" style="background:hsl(240,30%,40%)">Gamma</div>
+    </div>
+    <p style="margin-top:0.75rem">Visible light is a small part of the electromagnetic spectrum, sitting between infrared and ultraviolet. It has wavelengths from roughly <strong>400 nm (violet) to 700 nm (red)</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">White Light &amp; Dispersion</h2>
+    <div class="tab-switcher">
+      <button class="tab active" onclick="showPrismTab('prism',this)">Prism Dispersion</button>
+      <button class="tab" onclick="showPrismTab('spectrum',this)">Spectrum Details</button>
+    </div>
+    <div id="prism-panel" class="prism-container">
+      <canvas id="prism-canvas" width="640" height="310" style="width:100%;border-radius:8px;border:1px solid #1e293b;display:block;background:#020617" aria-label="White light dispersed through a glass prism into the visible spectrum"></canvas>
+      <p>When white light enters a glass prism, each colour is refracted by a <strong>different amount</strong>. This happens because each colour of light travels at a slightly different speed in glass. Violet light slows down the most and bends the most; red light bends the least. This splitting of white light into a spectrum of colours is called <strong>dispersion</strong>.</p>
+    </div>
+    <div id="spectrum-panel" style="display:none">
+      <div class="spectrum-table">
+        <div class="st-header"><span>Colour</span><span>Approximate Wavelength</span></div>
+        <div class="st-row" style="border-left:4px solid red"><span style="color:red;font-weight:600">Red</span><span>700 nm</span></div>
+        <div class="st-row" style="border-left:4px solid orange"><span style="color:orange;font-weight:600">Orange</span><span>620 nm</span></div>
+        <div class="st-row" style="border-left:4px solid #ffe033"><span style="color:#ffe033;font-weight:600">Yellow</span><span>580 nm</span></div>
+        <div class="st-row" style="border-left:4px solid green"><span style="color:#4ade80;font-weight:600">Green</span><span>530 nm</span></div>
+        <div class="st-row" style="border-left:4px solid #3b9eff"><span style="color:#60a5fa;font-weight:600">Blue</span><span>470 nm</span></div>
+        <div class="st-row" style="border-left:4px solid #4b0082"><span style="color:#818cf8;font-weight:600">Indigo</span><span>445 nm</span></div>
+        <div class="st-row" style="border-left:4px solid violet"><span style="color:#c084fc;font-weight:600">Violet</span><span>400 nm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Colour Filters</h2>
+    <p>A colour filter only lets through light of its own colour — it <strong>absorbs</strong> all other colours. Click a filter below to see what passes through when white light shines on it:</p>
+    <div class="filter-buttons" id="filter-buttons"></div>
+    <div id="filter-result" style="display:none" class="filter-result">
+      <div class="filter-beam">
+        <div class="beam-in">White light →</div>
+        <div class="filter-block" id="filter-block"></div>
+        <div class="beam-out" id="beam-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Why Objects Have Colour</h2>
+    <p>Objects appear coloured because of which wavelengths they <strong>reflect</strong> and which they <strong>absorb</strong>:</p>
+    <div class="colour-objects">
+      <div class="co-row"><div class="co-label">Red apple in white light</div><div class="co-result">Reflects red, absorbs all others → appears red</div></div>
+      <div class="co-row"><div class="co-label">Red apple in green light</div><div class="co-result">Absorbs green → appears black (no light reflected)</div></div>
+      <div class="co-row"><div class="co-label">White object in any light</div><div class="co-result">Reflects all colours → appears the colour of the light</div></div>
+      <div class="co-row"><div class="co-label">Black object in any light</div><div class="co-result">Absorbs all colours → always appears black</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Mixing Colours</h2>
+    <div class="mixing-grid">
+      <div class="mixing-section">
+        <h3>Additive Mixing (Light)</h3>
+        <p>When coloured <em>lights</em> overlap, the colours add together. Adding all colours of light gives white light.</p>
+        <svg viewBox="0 0 180 150" style="width:100%;max-width:180px;display:block;margin:0.5rem auto">
+          <circle cx="90" cy="60" r="45" fill="red" opacity="0.7"/>
+          <circle cx="65" cy="100" r="45" fill="blue" opacity="0.7"/>
+          <circle cx="115" cy="100" r="45" fill="lime" opacity="0.7"/>
+          <text x="90" y="58" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Yellow</text>
+          <text x="72" y="95" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Magenta</text>
+          <text x="112" y="95" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Cyan</text>
+          <text x="90" y="88" text-anchor="middle" fill="white" font-size="9" font-weight="bold">White</text>
+        </svg>
+        <div class="key-points">
+          <div class="kp">Primary colours of light: <strong style="color:#f87171">Red</strong>, <strong style="color:#4ade80">Green</strong>, <strong style="color:#60a5fa">Blue</strong></div>
+          <div class="kp">Red + Green + Blue = <strong>White</strong></div>
+          <div class="kp">Examples: TV screens, computer monitors, stage lighting</div>
+        </div>
+      </div>
+      <div class="mixing-section">
+        <h3>Subtractive Mixing (Pigments)</h3>
+        <p>Mixing <em>paints or inks</em> removes colours from white light — each pigment absorbs certain colours.</p>
+        <svg viewBox="0 0 180 150" style="width:100%;max-width:180px;display:block;margin:0.5rem auto">
+          <circle cx="90" cy="60" r="45" fill="#e040fb" opacity="0.75"/>
+          <circle cx="65" cy="100" r="45" fill="#facc15" opacity="0.75"/>
+          <circle cx="115" cy="100" r="45" fill="#00bcd4" opacity="0.75"/>
+          <text x="90" y="58" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Red</text>
+          <text x="72" y="95" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Blue</text>
+          <text x="112" y="95" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Green</text>
+          <text x="90" y="88" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Black</text>
+        </svg>
+        <div class="key-points">
+          <div class="kp">Primary pigment colours: <strong style="color:#e040fb">Magenta</strong>, <strong style="color:#facc15">Yellow</strong>, <strong style="color:#00bcd4">Cyan</strong></div>
+          <div class="kp">Mixing all three pigments = <strong>Black</strong> (all colours absorbed)</div>
+          <div class="kp">Examples: printing, painting, dyes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PAGE 3: RAY DIAGRAMS -->
+<div class="page" id="page-2">
+<div class="page-content">
+  <h1 class="page-title">Interactive Ray Diagrams</h1>
+  <p class="intro-text">Use the controls below to move the object closer to or further from the lens. Watch how the image changes. Try moving the object inside F on a convex lens to see a virtual image form.</p>
+
+  <div class="controls-bar">
+    <div class="control-group">
+      <label>Lens Type</label>
+      <div class="btn-group">
+        <button class="tab active" id="btn-convex" onclick="setRayLens('convex')">Convex</button>
+        <button class="tab" id="btn-concave" onclick="setRayLens('concave')">Concave</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Object Distance: <strong id="obj-dist-label">300 units</strong></label>
+      <input type="range" min="40" max="320" value="300" class="slider" id="obj-dist-slider" oninput="updateRayDiagram()"/>
+      <div class="slider-hints" id="slider-hints">
+        <span>← Close</span>
+        <span style="color:#fbbf24" id="hint-f">F (120)</span>
+        <span style="color:#a78bfa" id="hint-2f">2F (240)</span>
+        <span>Far →</span>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Focal Length: <strong id="focal-len-label">120 units</strong></label>
+      <input type="range" min="60" max="180" value="120" class="slider" id="focal-len-slider" oninput="updateRayDiagram()"/>
+    </div>
+  </div>
+
+  <div class="canvas-wrapper">
+    <canvas id="ray-canvas" width="700" height="300" class="ray-canvas"></canvas>
+  </div>
+
+  <div class="image-info-box">
+    <h3>Image Properties</h3>
+    <div id="image-info-content"></div>
+  </div>
+
+  <div class="ray-legend">
+    <h3>Ray Colours</h3>
+    <div class="legend-items">
+      <div class="legend-item"><span class="legend-line" style="background:#22d3ee"></span><strong>Cyan:</strong> Ray travelling parallel to the principal axis — refracts through F after the lens</div>
+      <div class="legend-item"><span class="legend-line" style="background:#a78bfa"></span><strong>Purple:</strong> Ray through the centre of the lens — passes straight through without bending</div>
+      <div class="legend-item"><span class="legend-line" style="background:#f472b6"></span><strong>Pink:</strong> Ray passing through F before the lens — exits parallel to the principal axis</div>
+      <div class="legend-item"><span class="legend-line" style="background:#fb923c"></span><strong>Orange:</strong> Object arrow</div>
+      <div class="legend-item"><span class="legend-line" style="background:#4ade80"></span><strong>Green:</strong> Image arrow (dashed = virtual image)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">How to Draw a Ray Diagram</h2>
+    <p>To find where an image forms, draw any <strong>two</strong> of the three standard rays from the top of the object. Where they meet (or appear to meet) is where the image forms.</p>
+    <div class="rules-list">
+      <div class="rule"><span class="rule-num" style="background:#22d3ee">1</span><div><strong>Parallel ray:</strong> Draw a ray from the top of the object, parallel to the principal axis. After passing through the lens, it refracts so it passes through the principal focus F on the far side (convex), or appears to come from F on the near side (concave).</div></div>
+      <div class="rule"><span class="rule-num" style="background:#a78bfa">2</span><div><strong>Centre ray:</strong> Draw a ray from the top of the object through the centre of the lens. This ray passes straight through without bending.</div></div>
+      <div class="rule"><span class="rule-num" style="background:#f472b6">3</span><div><strong>Focal ray (convex only):</strong> Draw a ray from the top of the object through the principal focus F on the near side of the lens. After the lens, it refracts and travels parallel to the principal axis.</div></div>
+    </div>
+    <p>For <strong>virtual images</strong>, extend the rays backwards on the far side using dashed lines — the image forms where the dashed lines meet.</p>
+  </div>
+</div>
+</div>
+
+<script>
+// ─── NAVIGATION ─────────────────────────────────────────────────────────────
+function showPage(idx, btn) {
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i===idx));
+  document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  if (idx === 1) { drawPrism(); }
+  if (idx === 2) { updateRayDiagram(); }
+}
+
+// ─── LENS TAB TOGGLE ────────────────────────────────────────────────────────
+function showLens(type, btn) {
+  document.querySelectorAll('#page-0 .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('lens-convex').classList.toggle('active', type==='convex');
+  document.getElementById('lens-concave').classList.toggle('active', type==='concave');
+  if (type === 'concave') drawConcave();
+}
+
+// ─── CONCAVE LENS DIAGRAM ────────────────────────────────────────────────────
+function drawConcave() {
+  const canvas = document.getElementById('concave-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(0,0,W,H);
+
+  const cx=300, cy=H/2, f=100, lensH=75, objX=cx-180, objH=60, objTipY=cy-objH;
+  const vfX=cx-f;
+  const v_img=((-f)*(-180))/((-180)+(-f));
+  const calcImgX=cx+v_img;
+  const m=Math.abs(v_img)/180;
+  const imgH=m*objH;
+
+  const line=(x1,y1,x2,y2,color,width,dash=[])=>{
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    ctx.setLineDash([]);
+  };
+
+  // Principal axis
+  ctx.strokeStyle='#334155';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.setLineDash([]);
+
+  // F markers
+  [{x:vfX,label:'F',sub:'(virtual)',color:'#f472b6'},{x:cx+f,label:'F',sub:'',color:'#64748b'}].forEach(({x,label,sub,color})=>{
+    ctx.strokeStyle=color;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x,cy-8);ctx.lineTo(x,cy+8);ctx.stroke();
+    ctx.fillStyle=color;ctx.font="12px 'Space Mono',monospace";ctx.textAlign='center';
+    ctx.fillText(label,x,cy+20);
+    if(sub){ctx.font="10px 'DM Sans',sans-serif";ctx.fillText(sub,x,cy+32);}
+  });
+
+  // Concave lens
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(cx,cy-lensH);ctx.bezierCurveTo(cx+22,cy-lensH*0.45,cx+22,cy+lensH*0.45,cx,cy+lensH);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy-lensH);ctx.bezierCurveTo(cx-22,cy-lensH*0.45,cx-22,cy+lensH*0.45,cx,cy+lensH);ctx.stroke();
+  ctx.fillStyle='#38bdf8';
+  ctx.beginPath();ctx.moveTo(cx,cy-lensH+14);ctx.lineTo(cx-6,cy-lensH+2);ctx.lineTo(cx+6,cy-lensH+2);ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx,cy+lensH-14);ctx.lineTo(cx-6,cy+lensH-2);ctx.lineTo(cx+6,cy+lensH-2);ctx.fill();
+  ctx.fillStyle='rgba(56,189,248,0.55)';ctx.font="italic 11px 'DM Sans',sans-serif";ctx.textAlign='center';
+  ctx.fillText('concave lens',cx,cy+lensH+20);
+
+  // Ray 1
+  line(objX,objTipY,cx,objTipY,'#22d3ee',2);
+  const r1dx=cx-vfX,r1dy=objTipY-cy,r1scale=(W-cx)/r1dx;
+  line(cx,objTipY,W,cy+r1dy*r1scale,'#22d3ee',2);
+  line(cx,objTipY,vfX,cy,'#22d3ee',1.2,[5,4]);
+
+  // Ray 2
+  const r2slopeX=cx-objX,r2slopeY=cy-objTipY,r2scale=(W-cx)/r2slopeX;
+  line(objX,objTipY,cx,cy,'#a78bfa',2);
+  line(cx,cy,W,cy+r2slopeY*r2scale,'#a78bfa',2);
+
+  // Virtual image
+  const imgTipY=cy-imgH;
+  line(calcImgX,cy,calcImgX,imgTipY,'#4ade80',2.5,[5,3]);
+  ctx.fillStyle='#4ade80';
+  ctx.beginPath();ctx.moveTo(calcImgX,imgTipY-9);ctx.lineTo(calcImgX-5,imgTipY+5);ctx.lineTo(calcImgX+5,imgTipY+5);ctx.fill();
+  ctx.fillStyle='#4ade80';ctx.font="bold 11px 'Space Mono',monospace";ctx.textAlign='center';
+  ctx.fillText('Virtual Image',calcImgX,imgTipY-16);
+  ctx.font="10px 'DM Sans',sans-serif";ctx.fillStyle='rgba(74,222,128,0.7)';
+  ctx.fillText('upright · diminished',calcImgX,imgTipY-5);
+
+  // Object
+  ctx.strokeStyle='#fb923c';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(objX,cy);ctx.lineTo(objX,objTipY);ctx.stroke();
+  ctx.fillStyle='#fb923c';
+  ctx.beginPath();ctx.moveTo(objX,objTipY-9);ctx.lineTo(objX-5,objTipY+5);ctx.lineTo(objX+5,objTipY+5);ctx.fill();
+  ctx.font="bold 11px 'Space Mono',monospace";ctx.textAlign='center';
+  ctx.fillText('Object',objX,objTipY-14);
+}
+
+// ─── PRISM DIAGRAM ───────────────────────────────────────────────────────────
+function drawPrism() {
+  const canvas = document.getElementById('prism-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#020617';ctx.fillRect(0,0,W,H);
+
+  const apex={x:310,y:48},baseL={x:175,y:262},baseR={x:445,y:262};
+
+  ctx.save();
+  const grad=ctx.createLinearGradient(175,48,445,262);
+  grad.addColorStop(0,'rgba(56,189,248,0.18)');
+  grad.addColorStop(0.5,'rgba(56,189,248,0.10)');
+  grad.addColorStop(1,'rgba(56,189,248,0.22)');
+  ctx.beginPath();ctx.moveTo(apex.x,apex.y);ctx.lineTo(baseL.x,baseL.y);ctx.lineTo(baseR.x,baseR.y);ctx.closePath();
+  ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();
+
+  ctx.fillStyle='rgba(56,189,248,0.55)';ctx.font="italic 13px 'DM Sans',sans-serif";ctx.textAlign='center';
+  ctx.fillText('glass prism',330,220);
+
+  const entryX=(apex.x+baseL.x)/2-10, entryY=(apex.y+baseL.y)/2+10;
+  const beamStartX=40, beamStartY=entryY;
+
+  const beamGrad=ctx.createLinearGradient(beamStartX,0,entryX,0);
+  beamGrad.addColorStop(0,'rgba(255,255,255,0.95)');
+  beamGrad.addColorStop(1,'rgba(255,255,255,0.7)');
+  ctx.beginPath();ctx.moveTo(beamStartX,beamStartY);ctx.lineTo(entryX,entryY);
+  ctx.strokeStyle=beamGrad;ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();
+
+  ctx.fillStyle='#e2e8f0';ctx.font="bold 12px 'Space Mono',monospace";ctx.textAlign='left';
+  ctx.fillText('White light',44,beamStartY-10);
+  ctx.beginPath();ctx.moveTo(entryX,entryY);ctx.lineTo(entryX-12,entryY-5);ctx.lineTo(entryX-12,entryY+5);ctx.closePath();
+  ctx.fillStyle='rgba(255,255,255,0.8)';ctx.fill();
+
+  const faceAngle=Math.atan2(baseL.y-apex.y,baseL.x-apex.x);
+  const normalAngle=faceAngle-Math.PI/2;
+  ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(148,163,184,0.4)';ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(entryX-Math.cos(normalAngle)*40,entryY-Math.sin(normalAngle)*40);
+  ctx.lineTo(entryX+Math.cos(normalAngle)*40,entryY+Math.sin(normalAngle)*40);
+  ctx.stroke();ctx.restore();
+
+  const colours=[
+    {c:'#ff3b3b',label:'Red',wl:'700nm',exitFrac:0.28},
+    {c:'#ff8c00',label:'Orange',wl:'620nm',exitFrac:0.36},
+    {c:'#ffe033',label:'Yellow',wl:'580nm',exitFrac:0.44},
+    {c:'#39e75f',label:'Green',wl:'530nm',exitFrac:0.52},
+    {c:'#3b9eff',label:'Blue',wl:'470nm',exitFrac:0.62},
+    {c:'#7b5ea7',label:'Indigo',wl:'445nm',exitFrac:0.70},
+    {c:'#b44fff',label:'Violet',wl:'400nm',exitFrac:0.79},
+  ];
+  colours.forEach(({c,label,wl,exitFrac})=>{
+    const exitX=apex.x+(baseR.x-apex.x)*exitFrac;
+    const exitY=apex.y+(baseR.y-apex.y)*exitFrac;
+    ctx.beginPath();ctx.moveTo(entryX,entryY);ctx.lineTo(exitX,exitY);
+    ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.globalAlpha=0.25;ctx.setLineDash([3,3]);ctx.stroke();
+    ctx.setLineDash([]);ctx.globalAlpha=1;
+    const endX=exitX+155, endY=exitY+(exitFrac-0.28)*195;
+    ctx.beginPath();ctx.moveTo(exitX,exitY);ctx.lineTo(endX,endY);
+    ctx.strokeStyle=c;ctx.lineWidth=2.8;ctx.lineCap='round';ctx.stroke();
+    ctx.beginPath();ctx.arc(exitX,exitY,3,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();
+    ctx.fillStyle=c;ctx.font="bold 11px 'Space Mono',monospace";ctx.textAlign='left';
+    ctx.fillText(label,endX+8,endY+4);
+    ctx.font="10px 'DM Sans',sans-serif";ctx.fillStyle='rgba(148,163,184,0.8)';
+    ctx.fillText(wl,endX+8,endY+16);
+  });
+}
+
+// ─── PRISM TAB TOGGLE ────────────────────────────────────────────────────────
+function showPrismTab(tab, btn) {
+  document.querySelectorAll('#page-1 .card .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prism-panel').style.display = tab==='prism'?'block':'none';
+  document.getElementById('spectrum-panel').style.display = tab==='spectrum'?'block':'none';
+}
+
+// ─── COLOUR FILTERS ──────────────────────────────────────────────────────────
+const filterMap = {
+  red:['red'], green:['green'], blue:['blue'],
+  yellow:['red','green','yellow'], cyan:['green','blue','cyan'], magenta:['red','blue','magenta']
+};
+const filterDisplayColors = {
+  red:'red',green:'green',blue:'blue',yellow:'#facc15',cyan:'#00bcd4',magenta:'#e040fb'
+};
+const filterTextColors = {
+  red:'#f87171',green:'#4ade80',blue:'#60a5fa',yellow:'#facc15',cyan:'#00bcd4',magenta:'#e040fb'
+};
+let activeFilter = null;
+
+(function buildFilterButtons(){
+  const container = document.getElementById('filter-buttons');
+  ['red','green','blue','yellow','cyan','magenta'].forEach(fc=>{
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.textContent = fc.charAt(0).toUpperCase()+fc.slice(1);
+    const bg = filterDisplayColors[fc];
+    const textCol = ['yellow','cyan'].includes(fc)?'#000':'#fff';
+    btn.style.background = bg;
+    btn.style.color = textCol;
+    btn.style.border = '3px solid transparent';
+    btn.onclick = () => toggleFilter(fc, btn);
+    container.appendChild(btn);
+  });
+})();
+
+function toggleFilter(fc, btn) {
+  if (activeFilter === fc) {
+    activeFilter = null;
+    btn.style.border = '3px solid transparent';
+    document.getElementById('filter-result').style.display = 'none';
+  } else {
+    document.querySelectorAll('.filter-btn').forEach(b=>b.style.border='3px solid transparent');
+    activeFilter = fc;
+    btn.style.border = '3px solid white';
+    const block = document.getElementById('filter-block');
+    block.style.background = filterDisplayColors[fc];
+    block.textContent = fc.charAt(0).toUpperCase()+fc.slice(1)+' Filter';
+    const out = document.getElementById('beam-out');
+    const transmitted = filterMap[fc];
+    out.innerHTML = transmitted.map(c=>`<span style="color:${filterTextColors[c]||c};font-weight:700;margin-right:8px">${c.charAt(0).toUpperCase()+c.slice(1)}</span>`).join('')+'light transmitted';
+    document.getElementById('filter-result').style.display = 'block';
+  }
+}
+
+// ─── INTERACTIVE RAY DIAGRAM ─────────────────────────────────────────────────
+let rayLensType = 'convex';
+
+function setRayLens(type) {
+  rayLensType = type;
+  document.getElementById('btn-convex').classList.toggle('active', type==='convex');
+  document.getElementById('btn-concave').classList.toggle('active', type==='concave');
+  const hints = document.getElementById('slider-hints');
+  document.getElementById('hint-f').style.display = type==='convex'?'':'none';
+  document.getElementById('hint-2f').style.display = type==='convex'?'':'none';
+  updateRayDiagram();
+}
+
+function updateRayDiagram() {
+  const objDist = +document.getElementById('obj-dist-slider').value;
+  const focalLen = +document.getElementById('focal-len-slider').value;
+  document.getElementById('obj-dist-label').textContent = objDist+' units';
+  document.getElementById('focal-len-label').textContent = focalLen+' units';
+  document.getElementById('hint-f').textContent = 'F ('+focalLen+')';
+  document.getElementById('hint-2f').textContent = '2F ('+(focalLen*2)+')';
+  drawRayDiagram(objDist, focalLen);
+}
+
+function drawRayDiagram(objDist, focalLen) {
+  const canvas = document.getElementById('ray-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=700, H=300, cx=W/2, cy=H/2;
+
+  const f = rayLensType==='convex' ? focalLen : -focalLen;
+  const u = -objDist;
+  const v = (f*u)/(u+f);
+  const m = v/u;
+  const objX = cx-objDist, objH=70, imgX=cx+v, imgH=m*objH;
+  const isReal=v>0, isVirtual=v<0;
+
+  // Update info panel
+  const infoDiv = document.getElementById('image-info-content');
+  if (!isFinite(v)) {
+    infoDiv.innerHTML = '<div class="info-tag warn">Object is at the focal point — no image is formed. Rays emerge parallel.</div>';
+  } else {
+    const magVal = Math.abs(m).toFixed(2);
+    const realColor = isReal?'#4ade80':'#f472b6';
+    const orientColor = m<0?'#f87171':'#a3e635';
+    const sizeColor = Math.abs(m)>1?'#fb923c':'#38bdf8';
+    infoDiv.innerHTML = `<div class="info-tags">
+      <div class="info-tag" style="border-color:${realColor}">${isReal?'✓ Real image':'⟳ Virtual image'}</div>
+      <div class="info-tag" style="border-color:${orientColor}">${m<0?'↕ Inverted':'↑ Upright'}</div>
+      <div class="info-tag" style="border-color:${sizeColor}">${Math.abs(m)>1?'⊕ Magnified':'⊖ Diminished'} — magnification = ${magVal}</div>
+    </div>`;
+  }
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle='rgba(148,163,184,0.08)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  // Principal axis
+  ctx.strokeStyle='#475569';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();ctx.setLineDash([]);
+
+  // F & 2F markers
+  [[cx+f,'F'],[cx-f,'F'],[cx+2*f,'2F'],[cx-2*f,'2F']].forEach(([x,label])=>{
+    if(x>10&&x<W-10){
+      ctx.strokeStyle='#64748b';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(x,cy-8);ctx.lineTo(x,cy+8);ctx.stroke();
+      ctx.fillStyle='#94a3b8';ctx.font="12px 'Courier New'";ctx.textAlign='center';
+      ctx.fillText(label,x,cy+22);
+    }
+  });
+
+  // Draw lens
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.lineCap='round';
+  if(rayLensType==='convex'){
+    ctx.beginPath();ctx.moveTo(cx,cy-80);ctx.bezierCurveTo(cx+18,cy-40,cx+18,cy+40,cx,cy+80);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,cy-80);ctx.bezierCurveTo(cx-18,cy-40,cx-18,cy+40,cx,cy+80);ctx.stroke();
+    ctx.fillStyle='#38bdf8';
+    ctx.beginPath();ctx.moveTo(cx,cy-90);ctx.lineTo(cx-6,cy-76);ctx.lineTo(cx+6,cy-76);ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx,cy+90);ctx.lineTo(cx-6,cy+76);ctx.lineTo(cx+6,cy+76);ctx.fill();
+  } else {
+    ctx.beginPath();ctx.moveTo(cx,cy-80);ctx.bezierCurveTo(cx-14,cy-40,cx-14,cy+40,cx,cy+80);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,cy-80);ctx.bezierCurveTo(cx+14,cy-40,cx+14,cy+40,cx,cy+80);ctx.stroke();
+    ctx.fillStyle='#38bdf8';
+    ctx.beginPath();ctx.moveTo(cx,cy-80+14);ctx.lineTo(cx-6,cy-80+2);ctx.lineTo(cx+6,cy-80+2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx,cy+80-14);ctx.lineTo(cx-6,cy+80-2);ctx.lineTo(cx+6,cy+80-2);ctx.fill();
+  }
+
+  // Object arrow
+  if(objX>10&&objX<cx-5){
+    ctx.strokeStyle='#fb923c';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(objX,cy);ctx.lineTo(objX,cy-objH);ctx.stroke();
+    ctx.fillStyle='#fb923c';
+    ctx.beginPath();ctx.moveTo(objX,cy-objH-10);ctx.lineTo(objX-6,cy-objH+4);ctx.lineTo(objX+6,cy-objH+4);ctx.fill();
+    ctx.font="bold 12px 'Courier New'";ctx.textAlign='center';
+    ctx.fillText('Object',objX,cy-objH-16);
+  }
+
+  const drawRay=(x1,y1,x2,y2,color,dashed)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dashed?[6,4]:[]);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+  };
+
+  if(isFinite(v)&&isFinite(imgX)){
+    const tipX=objX, tipY=cy-objH;
+    if(rayLensType==='convex'){
+      const imgTipY=cy-imgH;
+      // Ray 1: parallel → F
+      drawRay(tipX,tipY,cx,tipY,'#22d3ee',false);
+      if(isReal){drawRay(cx,tipY,imgX,imgTipY,'#22d3ee',false);}
+      else{
+        drawRay(cx,tipY,W,tipY+(tipY-cy)*(W-cx)/(cx+f-cx)*-1,'#22d3ee',false);
+        drawRay(cx,tipY,0,imgTipY-(imgTipY-tipY)*(cx/(cx-imgX)),'#22d3ee',true);
+      }
+      // Ray 2: through centre
+      drawRay(tipX,tipY,cx,cy,'#a78bfa',false);
+      if(isReal){drawRay(cx,cy,imgX,imgTipY,'#a78bfa',false);}
+      else{
+        drawRay(cx,cy,0,cy+(cy-tipY)*cx/(cx-tipX),'#a78bfa',false);
+        drawRay(cx,cy,W,cy-(cy-tipY)*(W-cx)/(cx-tipX),'#a78bfa',true);
+      }
+      // Ray 3: through near-F → parallel
+      const f1x=cx-f, slope13=(cy-tipY)/(f1x-tipX), y_at_lens=tipY+slope13*(cx-tipX);
+      drawRay(tipX,tipY,cx,y_at_lens,'#f472b6',false);
+      if(isReal){drawRay(cx,y_at_lens,imgX,cy-imgH,'#f472b6',false);}
+      else{drawRay(cx,y_at_lens,W,y_at_lens,'#f472b6',false);}
+      // Image arrow
+      if(Math.abs(imgX)<W-20&&imgX>10){
+        const itY=cy-imgH;
+        ctx.strokeStyle=isReal?'#4ade80':'#86efac';ctx.lineWidth=2.5;ctx.setLineDash(isVirtual?[5,3]:[]);
+        ctx.beginPath();ctx.moveTo(imgX,cy);ctx.lineTo(imgX,itY);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle=isReal?'#4ade80':'#86efac';
+        if(imgH>0){ctx.beginPath();ctx.moveTo(imgX,itY-10);ctx.lineTo(imgX-6,itY+4);ctx.lineTo(imgX+6,itY+4);ctx.fill();}
+        else{ctx.beginPath();ctx.moveTo(imgX,itY+10);ctx.lineTo(imgX-6,itY-4);ctx.lineTo(imgX+6,itY-4);ctx.fill();}
+        ctx.font="bold 12px 'Courier New'";ctx.textAlign='center';
+        ctx.fillText(isVirtual?'Virtual Image':'Image',imgX,isReal?cy+25:cy-Math.abs(imgH)-20);
+      }
+    } else {
+      // Concave rays
+      const imgTipY=cy-imgH;
+      drawRay(tipX,tipY,cx,tipY,'#22d3ee',false);
+      const vfX=cx+f, slope1=(tipY-cy)/(cx-vfX);
+      drawRay(cx,tipY,W,tipY+slope1*(W-cx),'#22d3ee',false);
+      drawRay(cx,tipY,vfX,cy,'#22d3ee',true);
+      drawRay(tipX,tipY,cx,cy,'#a78bfa',false);
+      const slope2=(cy-tipY)/(cx-tipX);
+      drawRay(cx,cy,W,cy+slope2*(W-cx),'#a78bfa',false);
+      if(imgX>5&&imgX<cx-5){
+        ctx.strokeStyle='#86efac';ctx.lineWidth=2.5;ctx.setLineDash([5,3]);
+        ctx.beginPath();ctx.moveTo(imgX,cy);ctx.lineTo(imgX,imgTipY);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#86efac';
+        ctx.beginPath();ctx.moveTo(imgX,imgTipY-10);ctx.lineTo(imgX-6,imgTipY+4);ctx.lineTo(imgX+6,imgTipY+4);ctx.fill();
+        ctx.font="bold 12px 'Courier New'";ctx.textAlign='center';
+        ctx.fillText('Virtual Image',imgX,cy+25);
+      }
+    }
+  } else {
+    ctx.fillStyle='#fbbf24';ctx.font="13px 'Courier New'";ctx.textAlign='center';
+    ctx.fillText('Object is at the focal point — rays emerge parallel and no image is formed',cx,30);
+  }
+
+  ctx.fillStyle='#94a3b8';ctx.font="11px 'Courier New'";
+  ctx.textAlign='left';ctx.fillText('Object side',10,20);
+  ctx.textAlign='right';ctx.fillText('Image side',W-10,20);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  // Draw concave on demand only
+  // Prism drawn when colour page is opened
+  updateRayDiagram();
+});
+</script>
+</body>
+</html>
